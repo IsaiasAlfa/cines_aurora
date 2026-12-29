@@ -1,137 +1,114 @@
-# Cines Aurora: sistema de gestión para una cadena de cines
+# Cines Aurora: management system for a cinema chain
 
-Proyecto Integrador de Ingeniería de Software y Bases de Datos, Universidad de Costa Rica, II Ciclo 2026.
+Capstone project for Software Engineering and Databases, University of Costa Rica, second semester of 2026.
 
+## Description
 
+A web application to manage a cinema chain called Cines Aurora. The chain needs to administer its employees, candy store products, movie listings, theaters and screenings, so that customers can buy tickets or snacks remotely and have an organized experience. The system also has customer accounts for a personalized service, and administrators can view the metrics of their assigned cinema to plan the business better.
 
-## Descripción del proyecto
+## Authors
 
-Este proyecto es una página web de acceso a través de internet, consiste en un sistema de gestión para una cadena de cines llamada Cines Aurora, esta requiere administrar a sus empleados, productos de dulcería, cartelera, salas y proyecciones, para que los clientes puedan comprar boletos o dulces de forma remota para ofrecerles una experiencia organizada. Además el sistema contará con el registro de cuentas para brindar un servicio personalizado y los administradores tendrán la posibilidad de observar las métricas de su cine asignado para mejor planificación del negocio.
+Developed as a team by the NID group:
 
+- **Isaías Alberto Alfaro Ugalde** ([@IsaiasAlfa](https://github.com/IsaiasAlfa)): movie management and images in OCI, authentication and permissions with JWT, Google sign-in, seat selection, payments with ONVO and PayPal, email receipts and refunds.
+- **Rair Darío Gómez Bernal**: branches, theaters, screenings, discounts, purchase history, recommendations, metrics and user profile.
+- **Nathalie Alfaro** ([@NathalieAlfaroQ](https://github.com/NathalieAlfaroQ)): account creation, sign-in, password recovery and change, employee management and the initial website.
 
+The commit history keeps the original author of every change.
 
-## Autores
+### About this repository
 
-Proyecto desarrollado en equipo por el grupo NID:
+This is a portfolio copy maintained by Isaías Alfaro. The original repository belongs to the team. The work logs, the course assignment and the local configuration files are left out here.
 
-- **Isaías Alberto Alfaro Ugalde** ([@IsaiasAlfa](https://github.com/IsaiasAlfa)): gestión de películas e imágenes en OCI, autenticación y permisos con JWT, inicio de sesión con Google, selección de asientos, pagos con ONVO y PayPal, comprobantes por correo y devoluciones.
-- **Rair Darío Gómez Bernal**: sedes, salas, proyecciones, descuentos, historial de compras, recomendaciones, métricas y perfil de usuario.
-- **Nathalie Alfaro** ([@NathalieAlfaroQ](https://github.com/NathalieAlfaroQ)): creación de cuentas, inicio de sesión, recuperación y cambio de contraseña, gestión de empleados y sitio web inicial.
+### Rights
 
-El historial de commits conserva la autoría original de cada cambio.
+The code belongs to its authors, each for their own contribution. It is published as an academic sample; no license to use, copy or distribute it is granted.
 
-### Sobre este repositorio
+## Use of AI in this repository
 
-Esta es una copia de portafolio mantenida por Isaías Alfaro. El repositorio original pertenece al equipo. Aquí se omiten las bitácoras, el enunciado del curso y los archivos de configuración local.
+Claude (Anthropic), through Claude Code, was used to prepare this portfolio copy from the team's repository:
 
-### Derechos
+- **History cleanup:** the local configuration files, the work logs, the course assignment and a Jira document were removed from every commit. The author and date of the remaining commits were kept; commits that only contained those files disappeared.
+- **Security review:** the whole resulting history was searched for keys and sensitive files.
+- **README:** the sections on authors, rights and use of AI were written with it, and the document was translated from Spanish. The summary of contributions was based on the commit messages. University ID numbers and the Jira link were also removed.
+- **Configuration:** the SonarQube analysis was removed, since it depended on the original repository's account.
 
-El código pertenece a sus autores, cada uno sobre su aporte. Se publica como muestra académica y no se otorga una licencia de uso, copia o distribución.
+The application code was not modified in this preparation: it is the same as the team's final version.
 
-## Uso de IA en este repositorio
-
-Se usó Claude (Anthropic), a través de Claude Code, para preparar esta copia de portafolio a partir del repositorio del equipo:
-
-- **Limpieza del historial:** se eliminaron de todos los commits los archivos de configuración local, las bitácoras, el enunciado del curso y un documento de Jira. Se conservaron el autor y la fecha de los demás commits; los que solo contenían esos archivos desaparecieron.
-- **Revisión de seguridad:** se buscaron claves y archivos sensibles en todo el historial resultante.
-- **README:** se redactaron las secciones de autores, derechos y uso de IA. El resumen de aportes se basó en los mensajes de los commits. También se quitaron los carnés y el enlace a Jira.
-- **Configuración:** se retiró el análisis de SonarQube, que dependía de la cuenta del repositorio original.
-
-En esta preparación no se modificó el código de la aplicación: es el mismo de la versión final del equipo.
-
-## Prototipo de baja fidelidad en Figma
+## Low-fidelity prototype in Figma
 
 https://www.figma.com/design/zvC2S2bIoiGgl8rrNnKPOt/Prototipo-baja-fidelidad-NID?node-id=0-1&t=AB4ugd05wKud1FHw-1
 
+## Technologies
 
+- **Client:** Vite, React and Tailwind CSS v4.
+- **Server:** Node.js with Express (ESM modules) and the `oracledb` driver.
+- **Database:** Oracle Autonomous Database on Oracle Cloud Infrastructure (OCI), connected through a Wallet.
 
-## Tecnologías
- 
-- **Cliente:** Vite, React y Tailwind CSS v4.
-- **Servidor:** Node.js con Express (módulos ESM) y el driver `oracledb`.
-- **Base de datos:** Oracle Autonomous Database en Oracle Cloud Infrastructure (OCI), conectada mediante Wallet.
+## Project structure
 
+The code lives in the `sistema-web/` folder, a monorepo with a root `package.json` that orchestrates the client and the server.
 
-
-## Estructura del proyecto
- 
-El código vive dentro de la carpeta `sistema-web/`, que es un monorepo con un `package.json` en la raíz que orquesta el cliente y el servidor.
- 
 ```
 sistema-web/
-├── cliente/            Interfaz web (Vite + React + Tailwind)
-├── servidor/           API con Express
-└── package.json        Scripts para instalar y ejecutar todo
+├── cliente/            Web interface (Vite + React + Tailwind)
+├── servidor/           API with Express
+└── package.json        Scripts to install and run everything
 ```
 
+## Requirements
 
+- A recent LTS version of Node.js, and npm.
+- A user and schema of your own in the project's Oracle database.
+- The database Wallet, along with the password it was downloaded with.
+- A Google project for third-party authentication.
+- Test keys for the team's ONVO account (card payments).
+- Credentials for the team's PayPal sandbox app and its test buyer account.
+- SMTP email account details, to send emails (temporary password and purchase receipts).
 
-## Requisitos previos
- 
-- Node.js en una versión LTS reciente y npm.
+## Database setup
 
-- Un usuario y esquema propio en la base de datos Oracle del proyecto.
-- El Wallet de la base de datos, junto con la contraseña con la que fue descargado.
-- Proyecto de google para autenticación de terceros
-- Llaves de prueba de la cuenta de ONVO del equipo (pago con tarjeta).
-- Credenciales de la app de sandbox de PayPal del equipo y su cuenta de comprador de prueba.
-- Datos de una cuenta de correo SMTP para enviar correos (contraseña temporal y comprobantes de compra).
+Each member develops on their own schema, so tests and mistakes do not affect the cinema's official schema.
 
+1. Open Database Actions with **your** user and open a SQL worksheet.
+2. Run the contents of `sistema-web/servidor/baseDatos/esquema.sql`.
+3. IDs are generated automatically (`IDENTITY`), so they are **not** sent in `INSERT` statements. The only exceptions are `PROVINCIAS` and `CANTONES`, where the ID can be set manually. The script only creates the structure; it does not include data.
+4. Run `sistema-web/servidor/baseDatos/cambios_pago.sql` (see [Card payments](#card-payments-onvo)). It can be run several times: it only applies what is missing.
 
-## Configuración de la base de datos
- 
-Cada integrante desarrolla sobre su propio esquema, para que las pruebas y los errores no afecten al esquema oficial del cine.
- 
-1. Entra a Database Actions con **tu** usuario y abre una hoja de trabajo SQL.
+## Server setup
 
-2. Ejecuta el contenido de `sistema-web/servidor/baseDatos/esquema.sql`.
-
-3. Los ID's se generan automáticamente (`IDENTITY`), por lo que **no** se envían en los `INSERT`. Las únicas excepciones son `PROVINCIAS` y `CANTONES`, donde el ID puede indicarse manualmente.
-El script solo crea la estructura, no incluye datos.
-
-4. Ejecuta `sistema-web/servidor/baseDatos/cambios_pago.sql` (ver [Pago con tarjeta](#pago-con-tarjeta-onvo)). Se puede ejecutar varias veces: solo aplica lo que falta.
-
-
-
-## Configuración del servidor
- 
-1. **Wallet.** Descárgalo desde la consola de OCI o pedirlo a un integrante por un canal privado. Descomprímelo dentro de `sistema-web/servidor/wallet/`.
-2. **Variables de entorno.** Copia la plantilla y completa tus datos:
+1. **Wallet.** Download it from the OCI console or request it from a team member over a private channel. Unzip it into `sistema-web/servidor/wallet/`.
+2. **Environment variables.** Copy the template and fill in your details:
 
 ```bash
    cp sistema-web/servidor/.env.example sistema-web/servidor/.env
 ```
- 
-Cada variable está explicada en `.env.example`. Usa siempre el usuario de **tu** esquema, nunca `ADMIN` ni el esquema oficial.
- 
-El wallet y el archivo `.env` contienen credenciales: **nunca deben subirse al repositorio**. Ambos están incluidos en `.gitignore`.
 
+Each variable is explained in `.env.example`. Always use the user of **your** schema, never `ADMIN` or the official schema.
 
+The wallet and the `.env` file contain credentials: **they must never be pushed to the repository**. Both are included in `.gitignore`.
 
-## Imágenes de películas (OCI Object Storage)
+## Movie images (OCI Object Storage)
 
-Los pósters y banners no se guardan en la base de datos ni en el repositorio. Las imágenes viven en un bucket de OCI Object Storage, y la base de datos solo guarda la **clave** del objeto (columnas `CLAVE_POSTER` y `CLAVE_BANNER` de `PELICULAS`). La URL pública se arma con la URL base del bucket más esa clave.
+Posters and banners are not stored in the database or in the repository. The images live in an OCI Object Storage bucket, and the database only stores the object's **key** (columns `CLAVE_POSTER` and `CLAVE_BANNER` of `PELICULAS`). The public URL is built from the bucket's base URL plus that key.
 
-El bucket es público para lectura, pero **no permite listar su contenido**: una imagen solo se puede ver si se conoce su URL exacta. Subir y borrar requiere credenciales, y solo las tiene el servidor.
+The bucket is public for reading, but **does not allow listing its contents**: an image can only be viewed by knowing its exact URL. Uploading and deleting require credentials, which only the server has.
 
+### Local OCI Object Storage setup (each member)
 
-### Configuración local OCI Object Storage(cada integrante)
+Each member uses their **own** API key. Keys are not shared.
 
-Cada integrante usa su **propia** llave de API. Las llaves no se comparten.
-
-1. **Acceso.** Pide al administrador de la tenancy un usuario y permisos sobre el bucket de desarrollo.
-
-2. **Generar tu llave de API.** En la consola de OCI ve al ícono del perfil → *My profile* → *API keys* → *Add API key* → *Generate API key pair*. Descarga la llave privada (solo se puede descargar en ese momento) y copia el *Configuration file preview* antes de cerrar la ventana.
-
-3. **Guardar la llave fuera del proyecto:**
+1. **Access.** Ask the tenancy administrator for a user and permissions on the development bucket.
+2. **Generate your API key.** In the OCI console, go to the profile icon → *My profile* → *API keys* → *Add API key* → *Generate API key pair*. Download the private key (it can only be downloaded at that moment) and copy the *Configuration file preview* before closing the window.
+3. **Store the key outside the project:**
 
 ```bash
    mkdir -p ~/.oci
-   mv ~/Descargas/<archivo>.pem ~/.oci/nid_api_key.pem
+   mv ~/Downloads/<file>.pem ~/.oci/nid_api_key.pem
    chmod 600 ~/.oci/nid_api_key.pem
 ```
 
-4. **Crear `~/.oci/config`** con lo que copió, ajustando `key_file`:
+4. **Create `~/.oci/config`** with what you copied, adjusting `key_file`:
 
 ```ini
    [DEFAULT]
@@ -142,39 +119,37 @@ Cada integrante usa su **propia** llave de API. Las llaves no se comparten.
    key_file=~/.oci/nid_api_key.pem
 ```
 
-   Después: `chmod 600 ~/.oci/config`. En Windows la carpeta es `C:\Users\<usuario>\.oci\` y conviene escribir la ruta completa en `key_file`.
+   Then run `chmod 600 ~/.oci/config`. On Windows the folder is `C:\Users\<user>\.oci\`, and it is best to write the full path in `key_file`.
 
-5. **Variables en `servidor/.env`** (el modelo está en `servidor/.env.example`):
+5. **Variables in `servidor/.env`** (the template is in `servidor/.env.example`):
 
 ```env
    OCI_CONFIG_PROFILE=DEFAULT
    OCI_REGION=us-ashburn-1
-   OCI_NAMESPACE=<pedirlo al equipo>
-   OCI_BUCKET=<pedirlo al equipo>
+   OCI_NAMESPACE=<ask the team>
+   OCI_BUCKET=<ask the team>
 ```
 
-6. **Probar.** Al arrancar el servidor, si falta alguna variable `OCI_*`, se detiene con un mensaje que dice cuáles son.
+6. **Test it.** If any `OCI_*` variable is missing when the server starts, it stops with a message saying which ones.
 
-| Código | Cuándo |
+| Code | When |
 |---|---|
-| `200` | Devuelve `{ "url": "..." }` con la URL pública. |
-| `400` | Id o tipo inválido, no se envió archivo o el archivo no es una imagen JPEG/PNG/WebP válida. |
-| `404` | La película no existe. |
-| `413` | La imagen supera los 5 MB. |
+| `200` | Returns `{ "url": "..." }` with the public URL. |
+| `400` | Invalid id or type, no file was sent, or the file is not a valid JPEG/PNG/WebP image. |
+| `404` | The movie does not exist. |
+| `413` | The image is larger than 5 MB. |
 
-## Inicio de sesión con Google
+## Google sign-in
 
-El inicio de sesión con Google es **solo para clientes**. Empleados y administradores siguen entrando con correo y contraseña. El botón de Google entrega al cliente un token firmado por Google, el servidor lo verifica y, si es válido, responde con el mismo JWT que usa el resto del sistema.
+Google sign-in is **for customers only**. Employees and administrators still sign in with email and password. The Google button gives the client a token signed by Google; the server verifies it and, if it is valid, responds with the same JWT used by the rest of the system.
 
-Las cuentas de Google se guardan en la tabla `CREDENCIALES_GOOGLE`, aparte de `CREDENCIALES`, porque esa tabla exige hash y salt de contraseña y estas cuentas no tienen contraseña.
+Google accounts are stored in the `CREDENCIALES_GOOGLE` table, separate from `CREDENCIALES`, because the latter requires a password hash and salt and these accounts have no password.
 
-### Configuración local Google(cada integrante)
+### Local Google setup (each member)
 
-1. **Client ID.** Pídelo al equipo por un canal privado. Es el mismo para todos y no es un secreto, pero tampoco se sube al repositorio.
-
-2. **Usuario de prueba.** Mientras la app de Google esté en modo "Pruebas", solo pueden iniciar sesión las cuentas agregadas como *usuarios de prueba* en la pantalla de consentimiento de OAuth. Pide que agreguen tu Gmail.
-
-3. **Variables de entorno.** Agrega el mismo valor en ambos archivos (los modelos están en los `.env.example`):
+1. **Client ID.** Request it from the team over a private channel. It is the same for everyone and is not a secret, but it is not pushed to the repository either.
+2. **Test user.** While the Google app is in "Testing" mode, only accounts added as *test users* on the OAuth consent screen can sign in. Ask for your Gmail address to be added.
+3. **Environment variables.** Add the same value in both files (the templates are in the `.env.example` files):
 
 ```env
    # servidor/.env
@@ -184,126 +159,120 @@ Las cuentas de Google se guardan en la tabla `CREDENCIALES_GOOGLE`, aparte de `C
    VITE_GOOGLE_ID_CLIENTE=<client-id>.apps.googleusercontent.com
 ```
 
-   Si no coinciden, el servidor rechaza los tokens. Después de cambiar `cliente/.env` hay que **reiniciar** `npm run dev`, porque Vite solo lee ese archivo al arrancar.
+   If they do not match, the server rejects the tokens. After changing `cliente/.env`, **restart** `npm run dev`, because Vite only reads that file on startup.
 
-4. **Probar.** Al arrancar el servidor, viaja a la página de inicio de sesión y presiona el botón de Google. Luego digita el correo previamente ingresado en *usuarios de prueba*.
+4. **Test it.** With the server running, go to the sign-in page and press the Google button. Then enter the email address previously added to *test users*.
 
-Google solo acepta como origen autorizado `http://localhost` o un dominio con HTTPS (no acepta IPs). Por eso el inicio de sesión con Google funciona en local, en la máquina virtual requerirá un dominio con certificado válido.
+Google only accepts `http://localhost` or a domain with HTTPS as an authorized origin (it does not accept IP addresses). Google sign-in therefore works locally, while the virtual machine will need a domain with a valid certificate.
 
-| Código | Cuándo |
+| Code | When |
 |---|---|
-| `200` | Devuelve `{ mensaje, token, usuario }`, con la misma forma que el inicio de sesión normal. |
-| `400` | No se envió la credencial de Google. |
-| `401` | La credencial no es válida, expiró, es de otra aplicación o el correo no está verificado. |
+| `200` | Returns `{ mensaje, token, usuario }`, in the same form as the regular sign-in. |
+| `400` | The Google credential was not sent. |
+| `401` | The credential is invalid, expired or from another application, or the email is not verified. |
 
+## Card payments (ONVO)
 
-## Pago con tarjeta (ONVO)
+Customers pay for their tickets with a credit or debit card through [ONVO](https://docs.onvopay.com), a Costa Rican payment gateway. The project uses the team's account in **test mode**: payments are real at a technical level, but no money moves.
 
-Los clientes pagan sus boletos con tarjeta de crédito o débito a través de [ONVO](https://docs.onvopay.com), una pasarela de pagos costarricense. El proyecto usa la cuenta del equipo en **modo de prueba**: los pagos son reales a nivel técnico, pero no se mueve dinero.
+A purchase works like this:
 
-El flujo de una compra es:
+1. The browser registers the card **directly with ONVO** using the publishable key and receives a payment method id. The number and CVV **never** go through our server.
+2. The client sends that id to the server (`POST /api/compras`), which validates the selection again and calculates the total.
+3. The server saves the invoice and its tickets **without committing** the transaction, charges through ONVO and only then commits. If the seat has already been sold, the purchase stops **before** charging. If something fails after charging, the payment is refunded.
+4. Once the purchase is saved, the receipt is emailed: a PDF with a QR code per ticket. If the email fails, the purchase is still valid and the customer can download the tickets on screen.
 
-1. El navegador registra la tarjeta **directo en ONVO** con la llave publicable y recibe un id de método de pago. El número y el CVV **nunca** pasan por nuestro servidor.
-2. El cliente envía ese id al servidor (`POST /api/compras`), que vuelve a validar la selección y calcula el total.
-3. El servidor guarda la factura y sus boletos **sin confirmar** la transacción, cobra en ONVO y solo entonces confirma. Si el asiento ya se vendió, la compra se detiene **antes** de cobrar. Si algo falla después de cobrar, se reembolsa.
-4. Con la compra guardada, se envía el comprobante por correo: un PDF con un código QR por boleto. Si el correo falla, la compra sigue siendo válida y el cliente puede descargar los boletos en pantalla.
+Only **customers** can buy. If the customer asks for it, the card is saved for future purchases (`METODOS_PAGO_CLIENTE` stores the id given by ONVO, the brand and the last 4 digits, never the full number).
 
-Solo los **clientes** pueden comprar. Si el cliente lo pide, la tarjeta se guarda para compras futuras (en `METODOS_PAGO_CLIENTE` se guarda el id que da ONVO, la marca y los últimos 4 dígitos, nunca el número completo).
+### Local payment setup (each member)
 
-### Configuración local del pago (cada integrante)
-
-1. **Llaves de ONVO.** Pídelas al equipo por un canal privado. Usa solo llaves de prueba (empiezan con `onvo_test_`); nunca las `onvo_live_`.
-
-2. **Correo.** El servidor necesita las variables `SMTP_*` para enviar los comprobantes (son las mismas del correo de la contraseña temporal).
-
-3. **Variables de entorno** (los modelos están en los `.env.example`):
+1. **ONVO keys.** Request them from the team over a private channel. Use only test keys (they start with `onvo_test_`), never the `onvo_live_` ones.
+2. **Email.** The server needs the `SMTP_*` variables to send receipts (the same ones used for the temporary password email).
+3. **Environment variables** (the templates are in the `.env.example` files):
 
 ```env
    # servidor/.env
    ONVO_LLAVE_SECRETA=onvo_test_secret_key_...
-   SMTP_HOST=<servidor SMTP>
+   SMTP_HOST=<SMTP server>
    SMTP_PORT=587
-   SMTP_USER=<usuario>
-   SMTP_PASS=<contraseña>
-   SMTP_FROM="Cines Aurora <correo@ejemplo.com>"
+   SMTP_USER=<user>
+   SMTP_PASS=<password>
+   SMTP_FROM="Cines Aurora <email@example.com>"
 
    # cliente/.env
    VITE_ONVO_LLAVE_PUBLICA=onvo_test_publishable_key_...
 ```
 
-   La llave **secreta** solo va en el servidor: con ella se puede cobrar y reembolsar. La **publicable** puede ir en el cliente.
+   The **secret** key only goes on the server: it can be used to charge and refund. The **publishable** key can go in the client.
 
-   Al arrancar, si falta `ONVO_LLAVE_SECRETA` o alguna `SMTP_*`, el servidor se detiene con un mensaje que dice cuál. Después de cambiar `cliente/.env` hay que **reiniciar** `npm run dev`.
+   If `ONVO_LLAVE_SECRETA` or any `SMTP_*` variable is missing on startup, the server stops with a message saying which one. After changing `cliente/.env`, **restart** `npm run dev`.
 
-5. **Dependencias.** El servidor usa `qrcode`, `pdfkit` y `dejavu-fonts-ttf` (la fuente del PDF, porque las fuentes estándar no tienen el símbolo ₡). Se instalan con `npm run instalar-todo`.
+4. **Dependencies.** The server uses `qrcode`, `pdfkit` and `dejavu-fonts-ttf` (the PDF font, because the standard fonts lack the ₡ symbol). They are installed with `npm run instalar-todo`.
+5. **Test it.** Sign in with a **customer** account (if you already had a session open, sign out and back in), choose a screening, select seats and tickets, and pay with a test card.
 
-6. **Probar.** Inicia sesión con una cuenta de **cliente** (si ya tenías sesión abierta, cierra sesión y vuelve a entrar), elige una función, selecciona asientos y boletos, y paga con una tarjeta de prueba.
+### Test cards
 
-### Tarjetas de prueba
+Any name, any future expiration date and any CVV valid for the brand (3 digits; 4 for Amex).
 
-Cualquier nombre, cualquier fecha de vencimiento futura y cualquier CVV válido para la marca (3 dígitos; 4 en Amex).
-
-| Número | Marca | Resultado |
+| Number | Brand | Result |
 |---|---|---|
-| `4242 4242 4242 4242` | Visa | Pago aprobado |
-| `5555 5555 5555 4444` | Mastercard | Pago aprobado |
-| `3782 822463 10005` | American Express | Pago aprobado |
-| `4000 0000 0000 0002` | Visa | Pago rechazado |
-| `4000 0000 0000 0127` | Visa | ONVO rechaza la tarjeta al registrarla |
-| `4000 0000 0000 0119` | Visa | Error del procesador |
-| `4000 0000 0000 3220` | Visa | Pide autenticación 3DS (se trata como rechazada) |
+| `4242 4242 4242 4242` | Visa | Payment approved |
+| `5555 5555 5555 4444` | Mastercard | Payment approved |
+| `3782 822463 10005` | American Express | Payment approved |
+| `4000 0000 0000 0002` | Visa | Payment declined |
+| `4000 0000 0000 0127` | Visa | ONVO rejects the card when registering it |
+| `4000 0000 0000 0119` | Visa | Processor error |
+| `4000 0000 0000 3220` | Visa | Requests 3DS authentication (treated as declined) |
 
-Los pagos aparecen en el panel de ONVO, en modo de prueba.
+Payments appear in the ONVO dashboard, in test mode.
 
-### Rutas
+### Routes
 
-Todas exigen sesión con rol `CLIENTE`.
+All of them require a session with the `CLIENTE` role.
 
-| Ruta | Qué hace |
+| Route | What it does |
 |---|---|
-| `POST /api/compras` | Compra los boletos. Recibe `{ idProyeccion, asientos, boletos }` y además `{ idMetodoPago, guardarMetodo }` para una tarjeta nueva, o `{ usarTarjetaGuardada: true }`. |
-| `GET /api/compras/metodo-pago` | Tarjeta guardada del cliente (`{ metodoPago: null }` si no tiene). |
-| `GET /api/compras/:idFactura/boletos` | PDF de los boletos de una compra del cliente. |
+| `POST /api/compras` | Buys the tickets. Receives `{ idProyeccion, asientos, boletos }` plus `{ idMetodoPago, guardarMetodo }` for a new card, or `{ usarTarjetaGuardada: true }`. |
+| `GET /api/compras/metodo-pago` | The customer's saved card (`{ metodoPago: null }` if there is none). |
+| `GET /api/compras/:idFactura/boletos` | PDF of the tickets of one of the customer's purchases. |
 
-| Código | Cuándo |
+| Code | When |
 |---|---|
-| `201` | Compra realizada. Devuelve `{ idFactura, total, referencia, correoEnviado, metodoGuardado }`. |
-| `400` | Datos inválidos, no hay tarjeta guardada o la tarjeta guardada está vencida. |
-| `401` | Sin sesión, o la sesión se inició antes de este cambio (vuelve a iniciar sesión). |
-| `402` | La tarjeta fue rechazada. |
-| `403` | La cuenta no es de cliente. |
-| `404` | La función o la compra no existe, o la compra es de otro cliente. |
-| `409` | Algún asiento ya se vendió. No se cobra nada. |
-| `502` | No se pudo comunicar con ONVO. |
+| `201` | Purchase completed. Returns `{ idFactura, total, referencia, correoEnviado, metodoGuardado }`. |
+| `400` | Invalid data, there is no saved card, or the saved card has expired. |
+| `401` | No session, or the session was started before this change (sign in again). |
+| `402` | The card was declined. |
+| `403` | The account is not a customer account. |
+| `404` | The screening or purchase does not exist, or the purchase belongs to another customer. |
+| `409` | A seat has already been sold. Nothing is charged. |
+| `502` | Could not communicate with ONVO. |
 
-### Problemas comunes
+### Common problems
 
-- **El pago falla sin llegar al servidor.** Revisa `VITE_ONVO_LLAVE_PUBLICA` y reinicia `npm run dev`. En las herramientas del navegador (pestaña *Network*), la petición a `api.onvopay.com` debe responder `200`.
-- **`401` de ONVO.** La llave está mal copiada o es de modo en vivo.
-- **"Tu sesión no es válida para comprar".** El token es anterior al cambio que agregó `idCliente`: cierra sesión y vuelve a entrar.
-- **La compra se hace, pero no llega el correo.** Revisa las variables `SMTP_*` y la terminal del servidor. La compra igual es válida y los boletos se descargan en pantalla.
+- **The payment fails without reaching the server.** Check `VITE_ONVO_LLAVE_PUBLICA` and restart `npm run dev`. In the browser's developer tools (*Network* tab), the request to `api.onvopay.com` should respond with `200`.
+- **`401` from ONVO.** The key was copied incorrectly or is a live-mode key.
+- **"Tu sesión no es válida para comprar"** (your session is not valid for buying). The token predates the change that added `idCliente`: sign out and back in.
+- **The purchase goes through, but the email does not arrive.** Check the `SMTP_*` variables and the server's terminal. The purchase is still valid and the tickets can be downloaded on screen.
 
+## PayPal payments
 
-## Pago con PayPal
+Customers can also pay with their PayPal account. The project uses the PayPal **sandbox**: the accounts, money and payments are all for testing.
 
-Los clientes también pueden pagar con su cuenta de PayPal. El proyecto usa el **sandbox** de PayPal: las cuentas, el dinero y los pagos son de prueba.
+PayPal **does not accept Costa Rican colones**, so the charge is made in US dollars at a fixed exchange rate (`TIPO_CAMBIO_DOLAR`). The invoice is saved in colones, as with cards.
 
-PayPal **no acepta colones**, así que se cobra en dólares con un tipo de cambio fijo (`TIPO_CAMBIO_DOLAR`). La factura se guarda en colones, igual que con tarjeta.
+A purchase works like this:
 
-El flujo de una compra es:
+1. When the PayPal button is pressed, the server validates the selection, converts the total to dollars and creates an **order** in PayPal (`POST /api/compras/paypal/ordenes`). Nothing is saved in the database yet.
+2. The PayPal window opens and the customer **approves** the payment. Approving does not move money.
+3. The server looks up the order and checks that it is approved, that the amount is as expected and that it matches the same selection (a fingerprint of the selection is stored in the order). It then saves the invoice without committing, **captures** the order (this is when the charge happens) and commits (`POST /api/compras/paypal/ordenes/:idOrden/captura`). If a seat was sold while the customer was in PayPal, the purchase stops **before** the capture.
+4. The receipt is emailed, as with cards.
 
-1. Al presionar el botón de PayPal, el servidor valida la selección, convierte el total a dólares y crea una **orden** en PayPal (`POST /api/compras/paypal/ordenes`). Todavía no se guarda nada en la base de datos.
-2. Se abre la ventana de PayPal y el cliente **aprueba** el pago. Aprobar no mueve dinero.
-3. El servidor consulta la orden y verifica que esté aprobada, que el monto sea el esperado y que corresponda a la misma selección (en la orden se guarda una huella de la selección). Después guarda la factura sin confirmar, **captura** la orden (aquí se cobra) y confirma (`POST /api/compras/paypal/ordenes/:idOrden/captura`). Si algún asiento se vendió mientras el cliente estaba en PayPal, la compra se detiene **antes** de capturar.
-4. Se envía el comprobante por correo, igual que con tarjeta.
+If the customer closes the PayPal window or cancels, or if PayPal declines the payment, they return to the payment screen with the message "La transacción fue cancelada o no pudo completarse." (the transaction was canceled or could not be completed) and nothing is charged.
 
-Si el cliente cierra la ventana de PayPal, cancela o PayPal rechaza el pago, vuelve a la pantalla de pago con el mensaje "La transacción fue cancelada o no pudo completarse." y no se cobra nada.
+### Local PayPal setup (each member)
 
-### Configuración local de PayPal (cada integrante)
-
-1. **Credenciales.** Pide al equipo, por un canal privado, el *Client ID* y el *Secret* de la app de sandbox, y el correo y la contraseña de la **cuenta Personal de prueba** (`...@personal.example.com`). Con esa cuenta se inicia sesión en la ventana de PayPal para "pagar"; nunca uses una cuenta real.
-
-2. **Variables de entorno** (los modelos están en los `.env.example`):
+1. **Credentials.** Request from the team, over a private channel, the sandbox app's *Client ID* and *Secret*, and the email and password of the **Personal test account** (`...@personal.example.com`). That account is used to sign in to the PayPal window to "pay"; never use a real account.
+2. **Environment variables** (the templates are in the `.env.example` files):
 
 ```env
    # servidor/.env
@@ -315,70 +284,61 @@ Si el cliente cierra la ventana de PayPal, cancela o PayPal rechaza el pago, vue
    VITE_PAYPAL_ID_CLIENTE=<client-id>
 ```
 
-   El *Client ID* es el mismo en los dos archivos y no es un secreto. El *Secret* solo va en el servidor. `TIPO_CAMBIO_DOLAR` son los colones por dólar; actualízalo cuando haga falta.
+   The *Client ID* is the same in both files and is not a secret. The *Secret* only goes on the server. `TIPO_CAMBIO_DOLAR` is the number of colones per dollar; update it when needed.
 
-   Al arrancar, si falta alguna de las tres variables del servidor, se detiene con un mensaje que dice cuál. Después de cambiar `cliente/.env` hay que **reiniciar** `npm run dev`.
+   If any of the three server variables is missing on startup, the server stops with a message saying which one. After changing `cliente/.env`, **restart** `npm run dev`.
 
-3. **Dependencias.** El cliente usa `@paypal/react-paypal-js`. Se instala con `npm run instalar-todo`.
+3. **Dependencies.** The client uses `@paypal/react-paypal-js`. It is installed with `npm run instalar-todo`.
+4. **Test it.** Sign in with a **customer** account, choose a screening and seats, select **PayPal** and press the yellow button. In the PayPal window, sign in with the Personal test account and approve. To test cancellation, close the window without approving.
 
-4. **Probar.** Inicia sesión con una cuenta de **cliente**, elige una función y asientos, selecciona **PayPal** y presiona el botón amarillo. En la ventana de PayPal entra con la cuenta Personal de prueba y aprueba. Para probar la cancelación, cierra la ventana sin aprobar.
+### Routes
 
-### Rutas
+They require a session with the `CLIENTE` role. Both receive `{ idProyeccion, asientos, boletos }`.
 
-Exigen sesión con rol `CLIENTE`. Las dos reciben `{ idProyeccion, asientos, boletos }`.
-
-| Ruta | Qué hace |
+| Route | What it does |
 |---|---|
-| `POST /api/compras/paypal/ordenes` | Crea la orden en PayPal. Devuelve `{ idOrden }`. |
-| `POST /api/compras/paypal/ordenes/:idOrden/captura` | Verifica la orden y hace la compra. Devuelve `{ idFactura, total, referencia, correoEnviado }`. |
+| `POST /api/compras/paypal/ordenes` | Creates the order in PayPal. Returns `{ idOrden }`. |
+| `POST /api/compras/paypal/ordenes/:idOrden/captura` | Verifies the order and completes the purchase. Returns `{ idFactura, total, referencia, correoEnviado }`. |
 
-| Código | Cuándo |
+| Code | When |
 |---|---|
-| `201` | Orden creada o compra realizada. |
-| `400` | Datos inválidos, o la orden no corresponde a la selección (otro monto u otros asientos). |
-| `402` | El pago se canceló, no se aprobó o PayPal lo rechazó. |
-| `409` | Algún asiento ya se vendió. No se cobra nada. |
-| `502` | No se pudo comunicar con PayPal. |
+| `201` | Order created or purchase completed. |
+| `400` | Invalid data, or the order does not match the selection (different amount or seats). |
+| `402` | The payment was canceled, was not approved or was declined by PayPal. |
+| `409` | A seat has already been sold. Nothing is charged. |
+| `502` | Could not communicate with PayPal. |
 
-### Problemas comunes
+### Common problems
 
-- **No aparece el botón de PayPal.** Revisa `VITE_PAYPAL_ID_CLIENTE` y reinicia `npm run dev`; la consola del navegador avisa si falta.
-- **La ventana de PayPal no abre.** El navegador puede estar bloqueando ventanas emergentes para `localhost`.
-- **"La orden de PayPal no corresponde a esta compra".** Cambió el tipo de cambio o la selección entre crear la orden y capturarla. Vuelve a presionar el botón de PayPal.
-- **El pago se ve en dólares en PayPal.** Es lo esperado: PayPal no acepta colones.
+- **The PayPal button does not appear.** Check `VITE_PAYPAL_ID_CLIENTE` and restart `npm run dev`; the browser console warns if it is missing.
+- **The PayPal window does not open.** The browser may be blocking pop-ups for `localhost`.
+- **"La orden de PayPal no corresponde a esta compra"** (the PayPal order does not match this purchase). The exchange rate or the selection changed between creating the order and capturing it. Press the PayPal button again.
+- **The payment appears in dollars in PayPal.** This is expected: PayPal does not accept colones.
 
+## Never push to the repository
 
-## Nunca subir al repositorio
+- The private key (`.pem`) and `~/.oci/config`.
+- The Google project ID.
+- The ONVO keys, especially the secret one.
+- The PayPal *Secret* and the credentials of the test accounts.
+- Test images.
 
-- La llave privada (`.pem`) y `~/.oci/config`.
-- El ID del proyecto de Google
-- Las llaves de ONVO, sobre todo la secreta.
-- El *Secret* de PayPal y las credenciales de las cuentas de prueba.
-- Imágenes de prueba.
+## Running the project
 
+From the `sistema-web/` folder:
 
-## Cómo ejecutar el proyecto
- 
-Desde la carpeta `sistema-web/`:
- 
 ```bash
-npm run instalar-todo   # instala las dependencias de la raíz, del cliente y del servidor
-npm run dev             # levanta el cliente y el servidor al mismo tiempo
+npm run instalar-todo   # installs the root, client and server dependencies
+npm run dev             # starts the client and the server at the same time
 ```
- 
-Por defecto, el cliente corre en `http://localhost:5173` y el servidor en el puerto `5000`. Vite redirige las peticiones de la API al servidor mediante un proxy.
 
+By default, the client runs on `http://localhost:5173` and the server on port `5000`. Vite redirects API requests to the server through a proxy. Open `http://localhost:5173` in the browser.
 
-- Abre una terminal a `cd ./sistemaGestionCines/sistema-web/servidor` y ahí se levanta el servidor luego con `node src/index.js`.
+To run them in separate terminals:
 
-- Abre otra terminal a `cd ./sistemaGestionCines/sistema-web/cliente` y ahí se levanta el cliente con `npm run dev`.
+- In `sistema-web/servidor`, start the server with `node src/index.js`.
+- In `sistema-web/cliente`, start the client with `npm run dev`.
 
-- Ahora se dirige al navegador y pega el link `http://localhost:5173`.
+## Credits
 
-- Tambien se puede ejecutar desde la carpeta `sistema-web/` el comando `npm run dev`, este levantara en una sola terminal el servidor y el cliente.
-
-II Ciclo 2026
-
-## Créditos
- 
-- **Plantilla de los correos** (`servidor/src/plantillas/plantillaCorreo.js`): basada en [Free Responsive HTML Email Template](https://github.com/leemunroe/responsive-html-email-template) de Lee Munroe, con licencia MIT. Se le agregó el encabezado con la marca del cine y se quitaron el botón de llamada a la acción y el enlace para darse de baja. El aviso de la licencia está al inicio del archivo.
+- **Email template** (`servidor/src/plantillas/plantillaCorreo.js`): based on [Free Responsive HTML Email Template](https://github.com/leemunroe/responsive-html-email-template) by Lee Munroe, under the MIT license. A header with the cinema's branding was added, and the call-to-action button and unsubscribe link were removed. The license notice is at the top of the file.
