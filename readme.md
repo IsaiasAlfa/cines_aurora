@@ -1,4 +1,6 @@
-# Proyecto Integrador de Ingeniería en Software y Bases de Datos
+# Cines Aurora: sistema de gestión para una cadena de cines
+
+Proyecto Integrador de Ingeniería de Software y Bases de Datos, Universidad de Costa Rica, II Ciclo 2026.
 
 
 
@@ -8,19 +10,34 @@ Este proyecto es una página web de acceso a través de internet, consiste en un
 
 
 
-## Integrantes del grupo 4 llamado NID
+## Autores
 
-- Nathalie Alfaro, B90221.
-- Isaías Alberto Alfaro Ugalde, C20261.
-- Rair Darío Gómez Bernal, C33243.
+Proyecto desarrollado en equipo por el grupo NID:
 
+- **Isaías Alberto Alfaro Ugalde** ([@IsaiasAlfa](https://github.com/IsaiasAlfa)): gestión de películas e imágenes en OCI, autenticación y permisos con JWT, inicio de sesión con Google, selección de asientos, pagos con ONVO y PayPal, comprobantes por correo y devoluciones.
+- **Rair Darío Gómez Bernal**: sedes, salas, proyecciones, descuentos, historial de compras, recomendaciones, métricas y perfil de usuario.
+- **Nathalie Alfaro** ([@NathalieAlfaroQ](https://github.com/NathalieAlfaroQ)): creación de cuentas, inicio de sesión, recuperación y cambio de contraseña, gestión de empleados y sitio web inicial.
 
+El historial de commits conserva la autoría original de cada cambio.
 
-## Pila del producto en Jira
+### Sobre este repositorio
 
-https://pinid.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiYjYzZmIxMjhhOWY3NDBmMjhlZjEzZjEyZjVlNTI4YTYiLCJwIjoiaiJ9
+Esta es una copia de portafolio mantenida por Isaías Alfaro. El repositorio original pertenece al equipo. Aquí se omiten las bitácoras, el enunciado del curso y los archivos de configuración local.
 
+### Derechos
 
+El código pertenece a sus autores, cada uno sobre su aporte. Se publica como muestra académica y no se otorga una licencia de uso, copia o distribución.
+
+## Uso de IA en este repositorio
+
+Se usó Claude (Anthropic), a través de Claude Code, para preparar esta copia de portafolio a partir del repositorio del equipo:
+
+- **Limpieza del historial:** se eliminaron de todos los commits los archivos de configuración local, las bitácoras, el enunciado del curso y un documento de Jira. Se conservaron el autor y la fecha de los demás commits; los que solo contenían esos archivos desaparecieron.
+- **Revisión de seguridad:** se buscaron claves y archivos sensibles en todo el historial resultante.
+- **README:** se redactaron las secciones de autores, derechos y uso de IA. El resumen de aportes se basó en los mensajes de los commits. También se quitaron los carnés y el enlace a Jira.
+- **Configuración:** se retiró el análisis de SonarQube, que dependía de la cuenta del repositorio original.
+
+En esta preparación no se modificó el código de la aplicación: es el mismo de la versión final del equipo.
 
 ## Prototipo de baja fidelidad en Figma
 
